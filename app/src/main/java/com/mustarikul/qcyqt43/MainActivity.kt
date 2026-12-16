@@ -74,6 +74,10 @@ fun Qt43App(ble: Qt43BleClient) {
         if (missing.isEmpty()) ble.startScanAndConnect() else permLauncher.launch(missing.toTypedArray())
     }
 
+    LaunchedEffect(Unit) {
+        connectWithPerms()
+    }
+
     Scaffold(
         bottomBar = {
             NavigationBar {
@@ -138,7 +142,7 @@ fun HomeTab(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column {
-            Text(state.deviceName, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+            Text("QCY QT43", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
             Text(
                 if (state.connected) "Connected • Firmware ${state.firmware}" else state.statusText,
                 style = MaterialTheme.typography.bodyMedium,
